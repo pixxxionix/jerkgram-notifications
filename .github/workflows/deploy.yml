@@ -219,24 +219,30 @@ jobs:
           test -d checked-test/v2
           test ! -L checked-test/v2
           test -z "$(find checked-test/v2 -mindepth 1 ! -type f -print -quit)"
-          test "$(find checked-test/v2 -type f -printf x | wc -c)" -eq 16
+          test "$(find checked-test/v2 -type f -printf x | wc -c)" -eq 22
           (cd checked-test/v2 && sha256sum --strict -c -) <<'FILES'
           3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  LICENSE
-          5b157863f0758c6302bf6cc93523384e98047f6d6d7e8570f6ca66660e793bee  NOTICE.txt
-          161cc82f7ae4cb3b78f8fe7c23b2febdd6afc99b0d5b81491b61ad894924533d  SOURCE.md
+          24d342e54ebd15aab363f91254464c8d4967cbda7eb90c7df681094881c8a268  NOTICE.txt
+          6fb4f502e760652c8081a4f6f92366dcdfa7a1eae6a87cf7aded3e55e93958b6  SOURCE.md
+          d011a13cdd4f49e7a47893db39dc96f2ee4b43ae8a1532122a50cbf3f01abf23  UtyanDiscussion.json
           1e3e557fb9811b5248721b15ee4d96f30c0f6a7ab2073b67bfcc3d7e27323a34  UtyanDiscussion.png
+          e0107bc71a27e278c0413789166cb60a73426d8dcb40a7c06eed23bad7fb2671  UtyanPasscode.json
           44935aa95b1c304a336ded92a782ee250a5ace66a67c34b07def7dbaa0b4f77f  UtyanPasscode.png
+          1bb636ee6900aa09df73d9f5972b028a401670736f91a1c453342d7aa8e28be0  UtyanRestricted.json
           461829d6d1897f1932ae7d452eb886814987ae4a6fc89a2113b52b9df4ba40d0  UtyanRestricted.png
+          62541ecebad812ac98b0091901711011465d906e014d354454cdbfd50a74797d  UtyanSearch.json
           75b45891906c55d2ebafea6ba02453a3aa5aeb413f72400cb2debc2f97da16cb  UtyanSearch.png
-          2e7e6b0b116e0552984784535b8a58fa79a0b5d7e10d2b6e353a8e30e685c6b0  app.js
+          d136db2e8e537cbb7a520a8aa37677fd0a090804ff23a3f738a4f20cbf6fb275  app.js
           537326a976d5a1abead81d90831a031dd5a84fe254c1589e0b6c865ffdc254e1  icon.png
           9aaebb1b6cf71fe9cc023323da9f4bfd0df11b6a2dc7ffbd761d1f2072d9bec3  index.html
           1438ef595b769726f29bb0d2353e8fe41ce0df29309e83d017287800a774de77  pattern.svg
-          82452e3804ac63bdab9846b5efbddf8ee2a08a1e45f910611083f25a9be9a649  service.js
+          c7050044048651f67d4fe6968a5e5fb3c06a8d8268f2b8e1a782ad4f1fa1d1d6  player.js
+          b3b66259192362ba14f11f82b29194d3c6bb18f08e3dc604e4749c7a5c7cb517  service.js
           5ef4f510ab6796f9991adaf36194014063e6ab7220d98a35e6b00f301e08958c  site.webmanifest
-          0639a6f4c4f0969c93a1033ae8aab45141297f2fab9521c04c7ae3ec2a85aa34  source.zip
-          70b922a70b82673b5011b7bb1bf4278a92c498a1e80c1580973e39ae7d00a10e  style.css
+          406d3a4cbb2b25e70775475be8d6550137b2c7f36f6b6c67d98f87c9cc55eb43  source.zip
+          6701a407f8c0bd9dbb22d379625b1f85b186ce974898d9db65395bf82ae67d07  style.css
           921c7af779bcc41a4829ddcc91fb7dd64a69b9ec675a1f02ba804850e191df77  telegram.js
+          22673f5ea917a018cdf23de9e14fc373a348d75e7f80a839bba762748ef7ed22  tlottie.wasm
           FILES
           cp -R -- checked-test/v2 tweb/dist/v2
 
