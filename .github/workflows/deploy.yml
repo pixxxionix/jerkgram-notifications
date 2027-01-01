@@ -228,15 +228,15 @@ jobs:
           44935aa95b1c304a336ded92a782ee250a5ace66a67c34b07def7dbaa0b4f77f  UtyanPasscode.png
           461829d6d1897f1932ae7d452eb886814987ae4a6fc89a2113b52b9df4ba40d0  UtyanRestricted.png
           75b45891906c55d2ebafea6ba02453a3aa5aeb413f72400cb2debc2f97da16cb  UtyanSearch.png
-          d1ea7dcd5f9630cd989b333dea5e29d30b109e0b49ebeaa9d86039481ab23309  app.js
+          2e7e6b0b116e0552984784535b8a58fa79a0b5d7e10d2b6e353a8e30e685c6b0  app.js
           537326a976d5a1abead81d90831a031dd5a84fe254c1589e0b6c865ffdc254e1  icon.png
           9aaebb1b6cf71fe9cc023323da9f4bfd0df11b6a2dc7ffbd761d1f2072d9bec3  index.html
           1438ef595b769726f29bb0d2353e8fe41ce0df29309e83d017287800a774de77  pattern.svg
-          5da5d4647352c12fbe9908403559d95c9762b586a08b1dd59ad95c7127661f75  service.js
+          82452e3804ac63bdab9846b5efbddf8ee2a08a1e45f910611083f25a9be9a649  service.js
           5ef4f510ab6796f9991adaf36194014063e6ab7220d98a35e6b00f301e08958c  site.webmanifest
-          b6b137b12625abe6117e83c6a560d38d6c1c5e42027da09e9dd2b8f99daa0242  source.zip
-          fb3f7adab0efb207151e50db57fc40d46d7c996bc355920ad75b4532406e6fe0  style.css
-          dd7f60484473b0d8eb7e94d05469ea5b801fd29e02a1c2669afd8a5a4a0e6108  telegram.js
+          0639a6f4c4f0969c93a1033ae8aab45141297f2fab9521c04c7ae3ec2a85aa34  source.zip
+          70b922a70b82673b5011b7bb1bf4278a92c498a1e80c1580973e39ae7d00a10e  style.css
+          921c7af779bcc41a4829ddcc91fb7dd64a69b9ec675a1f02ba804850e191df77  telegram.js
           FILES
           cp -R -- checked-test/v2 tweb/dist/v2
 

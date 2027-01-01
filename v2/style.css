@@ -94,7 +94,7 @@ main {padding:8px var(--side) calc(105px + var(--bottom))}
   width:100%; font-size:17px; min-height:50px; font-weight:600; border-radius:50px; padding:12px 19px;
 }
 #status:not(:empty) {font-size:15px; text-align:center; margin:17px 6px 0; color:var(--note)}
-[aria-busy=true],body:has([aria-busy=true]) #bottom {pointer-events:none; opacity:.65}
+[aria-busy=true],body:has([aria-busy=true]:not([data-inspecting])) #bottom {pointer-events:none; opacity:.65}
 section {background:var(--card); overflow:hidden; border-radius:26px; margin-top:24px}
 #main section:first-child {margin-top:8px}
 #intro:not(:empty) ~ #main section:first-child, #status:not(:empty) + #main section:first-child {margin-top:24px}
