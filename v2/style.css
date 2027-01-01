@@ -6,8 +6,13 @@
   --glass: #ffffffab; --picked: #7d858f22; --texture: #007aff; --highlight: #ffffff8a;
   --shadow: 0 3px 14px #0000000c,0 1px 3px #0000000a;
   --tint: #e3f2ff; --layout: 500px;
-  --side: max(16px,env(safe-area-inset-left),env(safe-area-inset-right));
-  --top: env(safe-area-inset-top); --bottom: max(16px,env(safe-area-inset-bottom));
+  --inset-left:env(safe-area-inset-left,0px); --inset-right:env(safe-area-inset-right,0px);
+  --top:env(safe-area-inset-top,0px); --home:env(safe-area-inset-bottom,0px);
+  --bottom:max(16px,var(--home)); --margin:16px;
+  --side:max(var(--margin),var(--inset-left),var(--inset-right));
+  --cap:var(--bg); --base:var(--bg);
+  background:var(--base);
+  scroll-padding:calc(var(--top) + 70px) 0 calc(96px + var(--bottom));
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -20,6 +25,12 @@
 }
 * {box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 [hidden] {display:none!important}
+/* Full bleed paint is separate from controls. Solid, unfiltered edges let Safari
+   extend the respective colours into the two different system bars. */
+:root:has(.welcome) {--base:var(--card); --cap:var(--tint)}
+#sky,#floor {position:fixed; left:0; right:0; pointer-events:none; z-index:4}
+#sky {top:0; height:calc(var(--top) + 8px); background:var(--cap)}
+#floor {bottom:0; height:max(8px,var(--home)); background:var(--base)}
 body {
   margin:0 auto; min-height:100vh; min-height:100dvh;
   font:17px/1.26 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
@@ -47,8 +58,8 @@ header {
 header:before {
   content:""; position:absolute; inset:0 0 -12px; z-index:-1;
   -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
-  background:linear-gradient(var(--bg),transparent);
-  -webkit-mask-image:linear-gradient(#000 52%,transparent); mask-image:linear-gradient(#000 52%,transparent);
+  background:linear-gradient(var(--cap) 0 calc(100% - 32px),transparent);
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent); mask-image:linear-gradient(#000 calc(100% - 20px),transparent);
 }
 #navTitle {font-weight:600; font-size:17px}
 .glass {
@@ -72,8 +83,23 @@ main {padding:8px var(--side) calc(105px + var(--bottom))}
   -webkit-mask:url(./pattern.svg) center 40% / 620px auto;
   mask:url(./pattern.svg) center 40% / 620px auto;
 }
-.welcome header:before {background:transparent}
-.welcome main {padding-bottom:calc(135px + var(--bottom))}
+.welcome main {padding-bottom:calc(102px + var(--bottom))}
+.welcome:has(.code) main {padding-bottom:calc(78px + var(--bottom))}
+/* Match the background of the sticky title to the artwork at rest. */
+.welcome header:before {background:linear-gradient(var(--cap) calc(var(--top) + 8px),color-mix(in srgb,var(--cap) 81%,transparent))}
+.typing {--bottom:10px; scroll-padding:12px 0 calc(90px + var(--keyboard,0px))}
+.typing #floor,.typing .duck {display:none}
+.typing header {position:relative}
+.typing #bottom.foot:not(:empty) {position:fixed; bottom:var(--keyboard,0px)}
+.typing .welcome:has(.code) main {padding-bottom:calc(92px + var(--keyboard,0px))}
+.typing.compactField #bottom.foot:not(:empty) {padding-block:3px}
+.typing.compactField .primary {min-height:44px; padding-block:8px}
+.typing.compactField .code {min-height:46px}
+.typing.tinyField #bottom.foot:not(:empty) {position:static; padding-bottom:calc(6px + var(--keyboard,0px))}
+.typing.tinyField .welcome:has(.code) main {padding-bottom:12px}
+.typing .hero {padding-top:0}
+.typing h1 {font-size:24px}
+.typing .hero p {font-size:15px}
 .hero,.profile {display:flex; flex-direction:column; align-items:center; text-align:center; gap:9px}
 .hero {padding:clamp(4px,2vh,28px) 2px 0}
 .duck {position:relative; width:clamp(126px,21vh,196px); aspect-ratio:1; margin-bottom:12px; border-radius:20px; appearance:none}
@@ -82,6 +108,10 @@ main {padding:8px var(--side) calc(105px + var(--bottom))}
 .duck:active {opacity:1}
 .hero p, #handoff p {max-width:342px; padding:0 6px; line-height:1.3; text-wrap:pretty}
 .guide {margin:clamp(24px,4.4vh,44px) auto 0; display:grid; gap:clamp(18px,2.7vh,26px); max-width:365px; padding:0 9px}
+.guide.finish {margin-top:22px; gap:16px}
+.welcome:has(.finish) .duck {width:clamp(104px,16vh,156px); margin-bottom:6px}
+.welcome:has(.finish) #main section {margin-top:16px}
+.welcome:has(.finish) #main section + section {margin-top:10px}
 .feature {display:flex; gap:16px; align-items:flex-start}
 .feature svg {color:var(--blue); margin-top:1px}
 .feature strong {font-weight:600; display:block; line-height:1.2}
@@ -110,15 +140,39 @@ section {background:var(--card); overflow:hidden; border-radius:26px; margin-top
 #handoff {margin:26px auto 0; text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px}
 code {font:600 36px/1.2 ui-monospace,Menlo,monospace; color:var(--link); letter-spacing:4px}
 dialog {
-  position:fixed; top:auto; bottom:0; margin:0 auto; border:0; border-radius:32px 32px 0 0;
-  width:100%; max-width:var(--layout); max-height:calc(96dvh - var(--top)); overscroll-behavior:contain;
-  background:var(--card); color:var(--ink); padding:25px var(--side) var(--bottom);
+  position:fixed; inset:0; margin:0; border:0; padding:0; background:transparent;
+  width:100%; height:100%; height:100dvh; max-width:none; max-height:none;
+  /* WebKit scrolls overflow:hidden to follow focus as the sheet enters,
+     cancelling its visible motion. Only the guide inside the panel scrolls. */
+  color:var(--ink); overflow:clip; overscroll-behavior:contain;
 }
-dialog::backdrop {background:#0005}
-dialog .circle {position:absolute; right:16px; top:14px; background-color:var(--picked); box-shadow:none}
-dialog h2 {margin-right:44px; padding-left:8px}
-dialog .primary, .legal {margin-top:32px}
-body:has(dialog[open]) {overflow:hidden}
+dialog[open] {display:flex; align-items:flex-end; justify-content:center}
+dialog::backdrop {background:transparent}
+.shade {position:absolute; inset:0; background:rgba(0,0,0,.4); touch-action:none}
+.tray {
+  z-index:1; width:100%; max-width:var(--layout); max-height:calc(100% - var(--top) - 12px);
+  position:relative; border-radius:32px 32px 0 0; overflow:hidden;
+  background:var(--card); display:flex; flex-direction:column;
+  box-shadow:inset 0 1px 0 var(--edge);
+  padding:0 var(--side) var(--bottom);
+}
+.grip {
+  position:relative; padding:18px 0 12px; min-height:76px; flex:none;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  touch-action:none; -webkit-user-select:none; user-select:none;
+}
+.grip:before {
+  content:""; position:absolute; width:36px; border-radius:3px; height:5px;
+  left:50%; transform:translateX(-50%); top:6px; background:var(--muted); opacity:.5;
+}
+dialog .circle {background-color:var(--picked); box-shadow:none}
+dialog h2 {padding-left:8px; line-height:1.13}
+dialog .guide {
+  margin:0 auto; padding:10px 8px; min-height:0; overflow:auto;
+  overscroll-behavior:contain; gap:22px; scrollbar-width:thin;
+}
+.tray .primary, .tray .legal {margin-top:16px; flex:none}
+body:has(dialog[open]),html:has(dialog[open]) {overflow:hidden; overscroll-behavior:none}
 
 .dock {gap:12px; background:linear-gradient(transparent,var(--bg) 100%)}
 nav {display:flex; flex:1; padding:4px; min-width:0; position:relative; isolation:isolate}
@@ -197,8 +251,9 @@ select {color:var(--note); max-width:55%; text-align:right; font-size:16px}
 .ok {color:var(--ok)!important}
 .warn {color:var(--danger)!important}
 @media (min-width:560px) {
-  :root {--side:24px}
-  dialog {border-radius:34px; margin:auto; top:0}
+  :root {--margin:24px}
+  dialog[open] {align-items:center; padding:var(--top) var(--side) var(--home)}
+  .tray {border-radius:34px; max-height:calc(100% - 20px); padding:0 24px 24px}
 }
 @media (max-height:740px) {
   .hero {padding-top:4px}
@@ -207,7 +262,7 @@ select {color:var(--note); max-width:55%; text-align:right; font-size:16px}
   h1 {font-size:27px}
 }
 @media (max-width:359px) {
-  :root {--side:12px}
+  :root {--margin:12px}
   .feature {gap:12px}
   .feature p {font-size:14px}
   .guide {padding:0 3px}
@@ -217,14 +272,28 @@ select {color:var(--note); max-width:55%; text-align:right; font-size:16px}
   nav button {font-size:10px; height:49px}
   .hint {margin-left:10px; margin-right:10px}
 }
+/* The confirmation page can gain recovery actions and multi-line notices.
+   Keep the main button at the bottom, after all text when it overflows. */
+:root:not(.typing) .welcome:has(.finish) {display:flex; flex-direction:column}
+:root:not(.typing) .welcome:has(.finish) #bottom.foot:not(:empty) {position:static; margin-top:auto}
+:root:not(.typing) .welcome:has(.finish) main {padding-bottom:10px}
+@media (max-height:710px) {
+  .welcome:has(.finish) .duck {width:80px; margin-bottom:0}
+  .guide.finish {margin-top:16px; gap:12px}
+}
 @media (max-height:500px) {
   #bottom.foot:not(:empty) {position:static}
-  .welcome main {padding-bottom:32px}
+  .welcome main,.welcome:has(.code) main {padding-bottom:22px}
   .hero .duck {display:none}
+  .grip {padding:10px 0 4px; min-height:58px}
+  .tray .primary, .tray .legal {margin-top:8px}
+  .tray h2 {font-size:20px}
+  dialog .guide {margin:0; max-width:none; gap:14px}
 }
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
-  .glass,header {background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
-  .welcome:after {display:none}
+  header {background:var(--cap)}
+  .glass {background:var(--card); -webkit-backdrop-filter:none; backdrop-filter:none}
+  .welcome:after,header:before {display:none}
 }
 @media (prefers-contrast:more) {
   :root {--note:var(--ink); --muted:var(--ink)}
