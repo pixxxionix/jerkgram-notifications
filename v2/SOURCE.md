@@ -1,0 +1,11 @@
+# Jerkgram Notifications · Test 249
+
+GPL-3.0-only. This test includes a notification-specific Web K entry point.
+The corresponding source and build instructions accompany this archive in source.zip.
+
+- Telegram Web K https://github.com/morethanwords/tweb/tree/e9428f2a90f73d750f16a0b85817820516466364
+- Historical Jerkgram companion https://github.com/ghostbase-sg/jerkgram-telegram-builder/tree/2f2758ce41d1df35df33bbbf60e12eefb757acca/webpush-companion
+- Static Utyan illustrations rendered at frame 32 from Telegram Web K public/assets/tgs (UtyanDiscussion, UtyanPasscode, UtyanRestricted, UtyanSearch) at the pinned revision.
+- Jerkgram icon https://github.com/jerkgram/Jerkgram-iOS
+- Pattern from Web K public/assets/img/pattern.svg
+- License in LICENSE. Dependency notices in NOTICE.txt.

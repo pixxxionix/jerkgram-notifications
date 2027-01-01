@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - ".github/workflows/deploy.yml"
+      - "v2/**"
 
 permissions:
   contents: read
@@ -200,6 +201,44 @@ jobs:
           if total > 20 * 1024 * 1024:
               raise SystemExit(f'deployable unexpectedly large: {total} bytes')
           PY
+
+      - name: Fetch the independently verified Build249 companion
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: checked-test
+          persist-credentials: false
+          sparse-checkout: v2
+
+      - name: Verify Build249 and include it alongside Build139
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = pixxxionix/jerkgram-notifications
+          test ! -e tweb/dist/v2
+          test ! -L tweb/dist/v2
+          test -d checked-test/v2
+          test ! -L checked-test/v2
+          test -z "$(find checked-test/v2 -mindepth 1 ! -type f -print -quit)"
+          test "$(find checked-test/v2 -type f -printf x | wc -c)" -eq 16
+          (cd checked-test/v2 && sha256sum --strict -c -) <<'FILES'
+          3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  LICENSE
+          5b157863f0758c6302bf6cc93523384e98047f6d6d7e8570f6ca66660e793bee  NOTICE.txt
+          161cc82f7ae4cb3b78f8fe7c23b2febdd6afc99b0d5b81491b61ad894924533d  SOURCE.md
+          1e3e557fb9811b5248721b15ee4d96f30c0f6a7ab2073b67bfcc3d7e27323a34  UtyanDiscussion.png
+          44935aa95b1c304a336ded92a782ee250a5ace66a67c34b07def7dbaa0b4f77f  UtyanPasscode.png
+          461829d6d1897f1932ae7d452eb886814987ae4a6fc89a2113b52b9df4ba40d0  UtyanRestricted.png
+          75b45891906c55d2ebafea6ba02453a3aa5aeb413f72400cb2debc2f97da16cb  UtyanSearch.png
+          d1ea7dcd5f9630cd989b333dea5e29d30b109e0b49ebeaa9d86039481ab23309  app.js
+          537326a976d5a1abead81d90831a031dd5a84fe254c1589e0b6c865ffdc254e1  icon.png
+          9aaebb1b6cf71fe9cc023323da9f4bfd0df11b6a2dc7ffbd761d1f2072d9bec3  index.html
+          1438ef595b769726f29bb0d2353e8fe41ce0df29309e83d017287800a774de77  pattern.svg
+          5da5d4647352c12fbe9908403559d95c9762b586a08b1dd59ad95c7127661f75  service.js
+          5ef4f510ab6796f9991adaf36194014063e6ab7220d98a35e6b00f301e08958c  site.webmanifest
+          b6b137b12625abe6117e83c6a560d38d6c1c5e42027da09e9dd2b8f99daa0242  source.zip
+          fb3f7adab0efb207151e50db57fc40d46d7c996bc355920ad75b4532406e6fe0  style.css
+          dd7f60484473b0d8eb7e94d05469ea5b801fd29e02a1c2669afd8a5a4a0e6108  telegram.js
+          FILES
+          cp -R -- checked-test/v2 tweb/dist/v2
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
