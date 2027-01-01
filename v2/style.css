@@ -25,9 +25,17 @@
 }
 * {box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 [hidden] {display:none!important}
+:root.opening body {visibility:hidden}
+:root.opening {background:var(--bg)}
 /* Full bleed paint is separate from controls. Solid, unfiltered edges let Safari
    extend the respective colours into the two different system bars. */
 :root:has(.welcome) {--base:var(--card); --cap:var(--tint)}
+/* Match the installed app's static launch tint, even if iOS keeps the
+   first theme-color after switching from onboarding to the tabs. */
+:root.installed:has(.welcome) {--cap:var(--bg)}
+.installed .welcome:before {
+  background:linear-gradient(var(--bg) calc(var(--top) + 8px),var(--tint) calc(var(--top) + 100px),transparent 92%)
+}
 #sky,#floor {position:fixed; left:0; right:0; pointer-events:none; z-index:4}
 #sky {top:0; height:calc(var(--top) + 8px); background:var(--cap)}
 #floor {bottom:0; height:max(8px,var(--home)); background:var(--base)}
@@ -174,7 +182,13 @@ dialog .guide {
 .tray .primary, .tray .legal {margin-top:16px; flex:none}
 body:has(dialog[open]),html:has(dialog[open]) {overflow:hidden; overscroll-behavior:none}
 
-.dock {gap:12px; background:linear-gradient(transparent,var(--bg) 100%)}
+.dock {gap:12px; background:linear-gradient(transparent,var(--bg) calc(100% - var(--bottom)))}
+.dock:before {
+  content:""; position:absolute; inset:-22px 0 0; z-index:-1; pointer-events:none;
+  background:linear-gradient(transparent,var(--bg) 85%);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  -webkit-mask-image:linear-gradient(transparent,#000 65%); mask-image:linear-gradient(transparent,#000 65%);
+}
 nav {display:flex; flex:1; padding:4px; min-width:0; position:relative; isolation:isolate}
 nav:before {
   content:""; position:absolute; top:4px; bottom:4px; left:4px; width:calc((100% - 8px)/3);
@@ -226,6 +240,26 @@ section .action + .action:before {left:51px}
   width:46px; height:46px; border-radius:50%; font-size:19px; font-weight:600;
   color:white; display:grid; place-items:center; flex:none; object-fit:cover;
 }
+.avatar {position:relative; overflow:hidden; isolation:isolate}
+.avatar>bdi {max-width:100%; overflow:hidden; white-space:nowrap; text-align:center}
+.avatar img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.avatar img.film {right:auto; object-fit:fill; max-width:none}
+@media (prefers-reduced-motion:reduce) {
+  .avatar img + img.film {display:none}
+}
+.avatar:has(img)>bdi,.avatar:has(img)>svg {visibility:hidden}
+.inbox {gap:11px; min-height:72px}
+.inbox .avatar {width:48px; height:48px}
+.inbox .media {width:38px; height:38px; object-fit:contain}
+.inbox>span:not(.avatar) {gap:4px; grid-template-columns:minmax(0,1fr)}
+.inbox .recentTitle {display:flex; align-items:baseline; gap:7px; min-width:0}
+.inbox .recentTitle strong {flex:1}
+.recentTitle time {font-variant-numeric:tabular-nums; color:var(--note); font-size:12px; font-weight:400; white-space:nowrap}
+.inbox .recentTitle+small {font-size:15px; font-weight:400}
+.inbox>svg:last-child {display:none}
+.pictureInput {font-size:17px; width:100%; color:var(--ink); min-height:50px; padding:9px 18px}
+.comparePhotos {text-align:center; font-size:15px; padding:16px 14px; color:var(--note)}
+.comparePhotos code {display:block; color:var(--link); margin:9px 0; font-size:27px; letter-spacing:3px; font-weight:600}
 .tone0 {background:linear-gradient(#fec66b,#ea681a)}
 .tone1 {background:linear-gradient(#a5df70,#46ad49)}
 .tone2 {background:linear-gradient(#85d6ff,#2894e6)}

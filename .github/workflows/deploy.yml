@@ -202,14 +202,14 @@ jobs:
               raise SystemExit(f'deployable unexpectedly large: {total} bytes')
           PY
 
-      - name: Fetch the independently verified Build250 companion
+      - name: Fetch the independently verified Build252 companion
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           path: checked-test
           persist-credentials: false
           sparse-checkout: v2
 
-      - name: Verify Build250 and include it alongside Build139
+      - name: Verify Build252 and include it alongside Build139
         shell: bash
         run: |
           set -euo pipefail
@@ -223,7 +223,7 @@ jobs:
           (cd checked-test/v2 && sha256sum --strict -c -) <<'FILES'
           3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  LICENSE
           24d342e54ebd15aab363f91254464c8d4967cbda7eb90c7df681094881c8a268  NOTICE.txt
-          7f6145bb2dee1f1df79ade70fbdee0ba8baae61efaa49c8907ad4f7acb524fb1  SOURCE.md
+          8c8c562177df87f582b4c871887b41150b976c35c74f96ae9b4fc3c89d14c18c  SOURCE.md
           d011a13cdd4f49e7a47893db39dc96f2ee4b43ae8a1532122a50cbf3f01abf23  UtyanDiscussion.json
           1e3e557fb9811b5248721b15ee4d96f30c0f6a7ab2073b67bfcc3d7e27323a34  UtyanDiscussion.png
           e0107bc71a27e278c0413789166cb60a73426d8dcb40a7c06eed23bad7fb2671  UtyanPasscode.json
@@ -232,15 +232,15 @@ jobs:
           461829d6d1897f1932ae7d452eb886814987ae4a6fc89a2113b52b9df4ba40d0  UtyanRestricted.png
           62541ecebad812ac98b0091901711011465d906e014d354454cdbfd50a74797d  UtyanSearch.json
           75b45891906c55d2ebafea6ba02453a3aa5aeb413f72400cb2debc2f97da16cb  UtyanSearch.png
-          0509941f4e87ce30324cf494aee8d26b471f09c154404a4172225b3b37308f4e  app.js
+          3b9594b05b87f6db2cade1bb123fd4efbec0a36a03974a98224e63e9bbba36ec  app.js
           537326a976d5a1abead81d90831a031dd5a84fe254c1589e0b6c865ffdc254e1  icon.png
-          192526ce5d0fb9e27bef57d91eaae76a8d5e6418296b0aa065ab88fd37780d3e  index.html
+          9a3647cd261ad815ae55dc57251c2d328d30744abcdceefd26a92eab6bf99e78  index.html
           1438ef595b769726f29bb0d2353e8fe41ce0df29309e83d017287800a774de77  pattern.svg
           c7050044048651f67d4fe6968a5e5fb3c06a8d8268f2b8e1a782ad4f1fa1d1d6  player.js
-          ee8a7d09b7801fb00fb2cb2a414d146bf5b10b1475261f89d4cbb3418a630db7  service.js
-          d3c3a2330bc1e83ff8cde32553e5b3498437f154f42ca9a1150526499e69b926  site.webmanifest
-          b18e0a890dfb6fa80700347249998c4b28003e7db2c1c87eb2c64bfb0c89d30f  source.zip
-          18590aded800d2801698cd9659e25fd1396f9e84dd5cdf2cfad661c2062d5577  style.css
+          cf661f69cac49f14f3b3847458493150f34e4a93aa00358901f0d505c28a6652  service.js
+          5ef4f510ab6796f9991adaf36194014063e6ab7220d98a35e6b00f301e08958c  site.webmanifest
+          904988b0f4fc9e66d4106b3ba000b16c529734c699f1049a21ffb7a88477515d  source.zip
+          3219a7eea9f69fd8e001b55ff41317ae2b0d5199d9c01b5fc7f4f15e908fc155  style.css
           e11a3ae1b40e7106292aa62444a242800780484c5dcf52bd44fd2a25499a07c8  telegram.js
           22673f5ea917a018cdf23de9e14fc373a348d75e7f80a839bba762748ef7ed22  tlottie.wasm
           FILES

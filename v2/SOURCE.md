@@ -1,4 +1,4 @@
-# Jerkgram Notifications · Test 250
+# Jerkgram Notifications · Test 252
 
 GPL-3.0-only. This test includes a notification-specific Web K entry point.
 The corresponding source and build instructions are in source.zip. The private Web K HTML entry for the Jerkgram iOS test client is a separate build output and is never loaded by this page.
