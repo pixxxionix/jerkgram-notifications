@@ -202,14 +202,14 @@ jobs:
               raise SystemExit(f'deployable unexpectedly large: {total} bytes')
           PY
 
-      - name: Fetch the independently verified Build252 companion
+      - name: Fetch the independently verified Build252 companion 252.1
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           path: checked-test
           persist-credentials: false
           sparse-checkout: v2
 
-      - name: Verify Build252 and include it alongside Build139
+      - name: Verify Build252 panel 252.1 and include it alongside Build139
         shell: bash
         run: |
           set -euo pipefail
@@ -232,16 +232,16 @@ jobs:
           461829d6d1897f1932ae7d452eb886814987ae4a6fc89a2113b52b9df4ba40d0  UtyanRestricted.png
           62541ecebad812ac98b0091901711011465d906e014d354454cdbfd50a74797d  UtyanSearch.json
           75b45891906c55d2ebafea6ba02453a3aa5aeb413f72400cb2debc2f97da16cb  UtyanSearch.png
-          c8e731bc76540c8343c42b733c8ab28e56ec18edaed12fc807857333d9353b9e  app.js
+          efd2602d691fec2466ab048fae51311800aceb4f6195a15c92f0555e9d1f21ee  app.js
           537326a976d5a1abead81d90831a031dd5a84fe254c1589e0b6c865ffdc254e1  icon.png
           9a3647cd261ad815ae55dc57251c2d328d30744abcdceefd26a92eab6bf99e78  index.html
           1438ef595b769726f29bb0d2353e8fe41ce0df29309e83d017287800a774de77  pattern.svg
           c7050044048651f67d4fe6968a5e5fb3c06a8d8268f2b8e1a782ad4f1fa1d1d6  player.js
-          fa9b560589500f443d8395a2a85c485a8f2dc8208bfecad5efaf7e90a18d8aa2  service.js
+          6c2dc1e283524b98af6deb65bae320ed4e0a6bb59cb0251e79f9714648c3015b  service.js
           5ef4f510ab6796f9991adaf36194014063e6ab7220d98a35e6b00f301e08958c  site.webmanifest
-          6819d5a91ac8eec40e281e693914fe03dfa9b6920307e4619cb17be33e1f024f  source.zip
-          3219a7eea9f69fd8e001b55ff41317ae2b0d5199d9c01b5fc7f4f15e908fc155  style.css
-          e11a3ae1b40e7106292aa62444a242800780484c5dcf52bd44fd2a25499a07c8  telegram.js
+          22d7984fea1163c6ebb896fd7b4784413f5905ab8ec9881b8616e6b13987f501  source.zip
+          84ade1afeafe840df0e4fcf0fdce908e77f63ef7baad35dee9aa91f305a0887a  style.css
+          c3d7df66f5601afb6a8198c83ca3695765b1d00beb6f4d40aa5c1d744924c6eb  telegram.js
           22673f5ea917a018cdf23de9e14fc373a348d75e7f80a839bba762748ef7ed22  tlottie.wasm
           FILES
           cp -R -- checked-test/v2 tweb/dist/v2
